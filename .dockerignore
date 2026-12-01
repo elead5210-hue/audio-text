@@ -1,0 +1,58 @@
+// FILE: .dockerignore
+# Local environment and secrets
+.env
+.env.*
+*.env
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# IntentForge tooling, workflows and generated plans
+.intentforge/
+workflows/
+responses/
+
+# Docker files (not needed inside the image)
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+
+# Documentation
+README.md
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and local temp data
+*.log
+tmp/
+uploads/
+whisper-models/
