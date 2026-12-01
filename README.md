@@ -7,12 +7,15 @@ A small Python application that transcribes audio files to text.
 
 ```
 audio-to-text/
+├── .dockerignore       # Files excluded from the Docker build context
 ├── .env.example        # Template for environment configuration
+├── Dockerfile          # Container image definition
+├── docker-compose.yml  # Local Docker run configuration
 ├── requirements.txt    # Python dependencies
 └── app/
     ├── __init__.py
     ├── config.py       # Loads and validates configuration
-    ├── main.py         # Application entry point
+    ├── main.py         # FastAPI application (served with uvicorn)
     └── transcriber.py  # Audio transcription logic
 ```
 
@@ -52,14 +55,84 @@ Do not commit your real `.env` file to version control.
 
 ## Usage
 
-Run the application from the project root:
+The application is a FastAPI service served with uvicorn. Run it from the
+project root:
 
 ```bash
-python -m app.main
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Check `app/main.py` for the available options and how to supply the audio
-file you want to transcribe.
+The service exposes:
+
+- `GET /health` returns `{"status": "ok", "model_loaded": true|false}`.
+- `POST /transcribe` accepts a multipart upload in the `file` field (an
+  `.ogg` file by default) and returns JSON with `text`, `language` and
+  `duration`.
+
+Example:
+
+```bash
+curl -F "file=@sample.ogg;type=audio/ogg" http://localhost:8000/transcribe
+```
+
+The Whisper model is loaded at startup and downloaded on first run, so the
+service may take a while before it is ready.
+
+## Docker
+
+The service can be run in a container without installing Python locally.
+
+### Build the image
+
+```bash
+docker build -t audio-text .
+```
+
+### Run with Docker
+
+```bash
+docker run --rm -p 8000:8000 \
+  --env-file .env \
+  -v whisper-models:/tmp/whisper-models \
+  audio-text
+```
+
+Omit `--env-file .env` to use the built-in defaults.
+
+### Run with Docker Compose
+
+```bash
+cp .env.example .env   # optional; defaults are used if .env is missing
+docker compose up --build
+```
+
+Compose builds the image, maps port 8000, loads `.env` if present, and
+restarts the container unless it is stopped manually.
+
+### Configuration
+
+Pass settings to the container through your `.env` file (see
+`.env.example` for every supported variable). If you change `LISTEN_PORT`,
+change the published port mapping to match.
+
+### Model cache
+
+The Whisper model is downloaded to `/tmp/whisper-models` inside the
+container. The Compose file mounts a named volume (`whisper-models`) there so
+the model is not downloaded again each time the container starts. Remove it
+with `docker compose down -v` if you want a fresh download.
+
+### Health check
+
+Check that the service is up and the model is loaded:
+
+```bash
+curl http://localhost:8000/health
+```
+
+Compose also runs this check automatically; view the result with
+`docker compose ps`. Allow a couple of minutes on first start while the model
+downloads.
 
 ## Development
 
