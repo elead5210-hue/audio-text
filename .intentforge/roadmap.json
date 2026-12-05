@@ -94,13 +94,13 @@
       "feature_id": null,
       "title": "Document running with npm",
       "summary": "Update the README with the Node.js and Python prerequisites, the `npm run setup` and `npm start` commands, how `.env` is applied, and how to check `/health`. Note that the first start may take a while because the Whisper model is downloaded.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T22:40:10.878Z",
-      "updated_at": "2026-12-05T22:40:10.878Z"
+      "updated_at": "2026-12-05T23:29:10.265Z"
     },
     {
       "roadmap_node_id": "rmn_636fdd37fbb20c485eddea3f",
@@ -149,7 +149,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "package.json",
@@ -160,7 +160,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T23:26:50.626Z",
-      "updated_at": "2026-12-05T23:26:50.626Z"
+      "updated_at": "2026-12-05T23:28:50.117Z"
+    },
+    {
+      "roadmap_node_id": "rmn_289a9e64539c6c7fecb5a200",
+      "project_id": "c6ab7c70-cc75-4f43-87df-d08a0dae3e92",
+      "parent_roadmap_node_id": "rmn_c99fc2a4b4e3c334e0431cd2",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "README.md",
+      "summary": "Document the Node.js 14.14+ and Python 3.9+ prerequisites, `npm run setup` and `npm start`, how `.env` is applied (shell variables take precedence), checking `/health`, the slow first start due to the Whisper model download, and add `package.json` and `scripts/` to the project structure.",
+      "detail": "{\"action\":\"modify\",\"description\":\"Document the Node.js 14.14+ and Python 3.9+ prerequisites, `npm run setup` and `npm start`, how `.env` is applied (shell variables take precedence), checking `/health`, the slow first start due to the Whisper model download, and add `package.json` and `scripts/` to the project structure.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-05T23:29:10.223Z",
+      "updated_at": "2026-12-05T23:29:10.223Z"
     }
   ]
 }

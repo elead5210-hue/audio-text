@@ -11,7 +11,11 @@ audio-to-text/
 ├── .env.example        # Template for environment configuration
 ├── Dockerfile          # Container image definition
 ├── docker-compose.yml  # Local Docker run configuration
+├── package.json        # npm commands (setup, start)
 ├── requirements.txt    # Python dependencies
+├── scripts/
+│   ├── setup.js        # Creates .venv, installs dependencies, creates .env
+│   └── start.js        # Loads .env and starts the server
 └── app/
     ├── __init__.py
     ├── config.py       # Loads and validates configuration
@@ -23,8 +27,40 @@ audio-to-text/
 
 - Python 3.9 or newer
 - The packages listed in `requirements.txt`
+- Node.js 14.14 or newer with npm (only for the npm commands)
 
-## Setup
+## Quick start with npm
+
+Run these commands from the project root:
+
+```bash
+npm run setup
+npm start
+```
+
+- `npm run setup` creates the `.venv` virtual environment if it is missing,
+  installs `requirements.txt` into it, and copies `.env.example` to `.env`
+  if `.env` does not exist. An existing `.env` is never overwritten. There
+  is no need to activate the virtual environment or run `npm install`.
+- `npm start` loads `.env` and starts the server, by default on
+  `0.0.0.0:8000`. Change this with `LISTEN_HOST` and `LISTEN_PORT`.
+  Variables already set in your shell take precedence over values in `.env`.
+  Press `Ctrl+C` to stop the server.
+
+The first start may take a while because the Whisper model is downloaded.
+Once the server is ready, check it from a second terminal:
+
+```bash
+curl http://localhost:8000/health
+```
+
+A ready service returns `{"status": "ok", "model_loaded": true}`. If you
+changed `LISTEN_PORT`, use that port in the URL.
+
+On Debian or Ubuntu, you may need to run `sudo apt install python3-venv`
+before setup can create the virtual environment.
+
+## Manual setup
 
 1. Create and activate a virtual environment:
 
@@ -47,16 +83,20 @@ audio-to-text/
 
 ## Configuration
 
-Configuration is read from a `.env` file in the project root. The file
-`.env.example` lists every supported setting. Copy it to `.env` and fill in
-the values for your environment (for example, any API keys or model options).
+The application reads its configuration from environment variables.
+`npm start` and Docker Compose load them from a `.env` file in the project
+root; running `uvicorn` directly does not load `.env`. The file
+`.env.example` lists every supported setting. Copy it to `.env` (or run
+`npm run setup`) and adjust the values for your environment (for example,
+model options).
 
 Do not commit your real `.env` file to version control.
 
 ## Usage
 
-The application is a FastAPI service served with uvicorn. Run it from the
-project root:
+The application is a FastAPI service served with uvicorn. Start it with
+`npm start`, or run uvicorn yourself from the project root with the virtual
+environment activated:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
