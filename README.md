@@ -25,9 +25,29 @@ audio-to-text/
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.9 to 3.14
 - The packages listed in `requirements.txt`
 - Node.js 14.14 or newer with npm (only for the npm commands)
+
+Python 3.15 is not supported yet: `onnxruntime`, which `faster-whisper`
+requires, has no compatible package for it, so installing the dependencies
+fails.
+
+### Installing a supported Python version
+
+On macOS with Homebrew:
+
+```bash
+brew install python@3.13
+```
+
+On other systems, install a supported version from
+https://www.python.org/downloads/ or with your package manager, and make sure
+it is on your `PATH`. Newer versions can stay installed. Then run setup again:
+
+```bash
+npm run setup
+```
 
 ## Quick start with npm
 
@@ -38,8 +58,11 @@ npm run setup
 npm start
 ```
 
-- `npm run setup` creates the `.venv` virtual environment if it is missing,
-  installs `requirements.txt` into it, and copies `.env.example` to `.env`
+- `npm run setup` creates the `.venv` virtual environment with a supported
+  Python version if it is missing. If an existing `.venv` is broken or uses an
+  unsupported version, setup replaces it, but only after finding a supported
+  interpreter (any packages you added to it yourself are removed). It then
+  installs `requirements.txt` into `.venv`, and copies `.env.example` to `.env`
   if `.env` does not exist. An existing `.env` is never overwritten. There
   is no need to activate the virtual environment or run `npm install`.
 - `npm start` loads `.env` and starts the server, by default on
@@ -62,10 +85,12 @@ before setup can create the virtual environment.
 
 ## Manual setup
 
-1. Create and activate a virtual environment:
+1. Create and activate a virtual environment using a supported Python version
+   (3.13 is shown here). If `.venv` already exists with an unsupported version,
+   delete it first.
 
    ```bash
-   python -m venv .venv
+   python3.13 -m venv .venv    # On Windows: py -3.13 -m venv .venv
    source .venv/bin/activate   # On Windows: .venv\Scripts\activate
    ```
 
