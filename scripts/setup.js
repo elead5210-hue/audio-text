@@ -16,9 +16,16 @@ const VENV_PYTHON = IS_WINDOWS
   ? path.join(VENV_DIR, 'Scripts', 'python.exe')
   : path.join(VENV_DIR, 'bin', 'python');
 
-const MIN_MAJOR = 3;
+const PYTHON_MAJOR = 3;
 const MIN_MINOR = 9;
-const MIN_VERSION = `${MIN_MAJOR}.${MIN_MINOR}`;
+// onnxruntime (required by faster-whisper) has no wheels for newer versions yet.
+const MAX_MINOR = 14;
+const SUPPORTED_RANGE = `${PYTHON_MAJOR}.${MIN_MINOR} to ${PYTHON_MAJOR}.${MAX_MINOR}`;
+
+const INSTALL_HELP =
+  'Install a supported version, for example with "brew install python@3.13" on macOS\n' +
+  'or from https://www.python.org/downloads/, make sure it is on your PATH,\n' +
+  'then run this script again.';
 
 class SetupError extends Error {}
 
@@ -50,18 +57,30 @@ function getPythonVersion(command, args) {
 }
 
 function isSupported(version) {
-  return version.major === MIN_MAJOR && version.minor >= MIN_MINOR;
+  return (
+    version.major === PYTHON_MAJOR && version.minor >= MIN_MINOR && version.minor <= MAX_MINOR
+  );
 }
 
-function findPython() {
-  const candidates = [
+function pythonCandidates() {
+  const versions = [];
+  for (let minor = MAX_MINOR; minor >= MIN_MINOR; minor -= 1) {
+    versions.push(`${PYTHON_MAJOR}.${minor}`);
+  }
+
+  return [
+    ...versions.map((version) => ({ command: `python${version}`, args: [] })),
+    ...(IS_WINDOWS ? versions.map((version) => ({ command: 'py', args: [`-${version}`] })) : []),
     { command: 'python3', args: [] },
     { command: 'python', args: [] },
     { command: 'py', args: ['-3'] },
   ];
+}
+
+function findPython() {
   const rejected = [];
 
-  for (const candidate of candidates) {
+  for (const candidate of pythonCandidates()) {
     const version = getPythonVersion(candidate.command, candidate.args);
     if (!version) {
       continue;
@@ -77,11 +96,7 @@ function findPython() {
   const found = rejected.length
     ? ` Found only unsupported versions: ${rejected.join(', ')}.`
     : '';
-  throw new SetupError(
-    `Python ${MIN_VERSION} or newer was not found.${found}\n` +
-      'Install it from https://www.python.org/downloads/, make sure it is on your PATH, ' +
-      'then run this script again.'
-  );
+  throw new SetupError(`Python ${SUPPORTED_RANGE} was not found.${found}\n${INSTALL_HELP}`);
 }
 
 function run(command, args, description) {
@@ -98,32 +113,41 @@ function run(command, args, description) {
   }
 }
 
-function checkExistingVenv() {
-  const version = getPythonVersion(VENV_PYTHON, []);
-
-  if (!version) {
+function removeVenv() {
+  try {
+    fs.rmSync(VENV_DIR, { recursive: true, force: true });
+  } catch (error) {
     throw new SetupError(
-      'The existing .venv folder is broken or was created on another system.\n' +
-        'Delete the .venv folder and run this script again.'
+      `Could not remove the old .venv folder: ${error.message}\n` +
+        'Delete it manually and run this script again.'
     );
   }
-  if (!isSupported(version)) {
-    throw new SetupError(
-      `The existing .venv uses Python ${version.text}, but ${MIN_VERSION} or newer is required.\n` +
-        'Delete the .venv folder and run this script again.'
-    );
-  }
-
-  log(`Using existing virtual environment (Python ${version.text}).`);
 }
 
 function ensureVenv() {
-  if (fs.existsSync(VENV_DIR)) {
-    checkExistingVenv();
-    return;
+  const exists = fs.existsSync(VENV_DIR);
+  let problem = null;
+
+  if (exists) {
+    const version = getPythonVersion(VENV_PYTHON, []);
+    if (version && isSupported(version)) {
+      log(`Using existing virtual environment (Python ${version.text}).`);
+      return;
+    }
+    problem = version
+      ? `The existing .venv uses unsupported Python ${version.text}.`
+      : 'The existing .venv is broken or was created on another system.';
+    log(problem);
   }
 
+  // Find a replacement first, so .venv is left untouched if there is none.
   const python = findPython();
+
+  if (exists) {
+    log('Removing the old .venv...');
+    removeVenv();
+  }
+
   log(`Creating .venv with ${python.label} (Python ${python.version.text})...`);
 
   try {
