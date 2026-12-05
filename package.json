@@ -1,0 +1,14 @@
+// FILE: package.json
+{
+  "name": "audio-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Python application that transcribes audio files to text.",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node scripts/start.js"
+  },
+  "engines": {
+    "node": ">=14.14.0"
+  }
+}

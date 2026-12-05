@@ -74,13 +74,13 @@
       "feature_id": null,
       "title": "Add package.json with npm commands",
       "summary": "Create a root `package.json` with `npm run setup` and `npm start` scripts that call the setup and start scripts from the earlier goals. Use only Node built-in modules so no npm dependencies are required.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T22:40:10.867Z",
-      "updated_at": "2026-12-05T22:40:10.867Z"
+      "updated_at": "2026-12-05T23:26:50.662Z"
     },
     {
       "roadmap_node_id": "rmn_c99fc2a4b4e3c334e0431cd2",
@@ -129,7 +129,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "scripts/start.js",
@@ -140,7 +140,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T23:15:18.068Z",
-      "updated_at": "2026-12-05T23:15:18.068Z"
+      "updated_at": "2026-12-05T23:15:47.121Z"
+    },
+    {
+      "roadmap_node_id": "rmn_2423e6b8e8006222cda6ad5a",
+      "project_id": "c6ab7c70-cc75-4f43-87df-d08a0dae3e92",
+      "parent_roadmap_node_id": "rmn_6ede1a00740c7bc5d56cdc29",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "package.json",
+      "summary": "Create a private root package.json with `setup` (`node scripts/setup.js`) and `start` (`node scripts/start.js`) scripts, a Node engines requirement and no dependencies.",
+      "detail": "{\"action\":\"create\",\"description\":\"Create a private root package.json with `setup` (`node scripts/setup.js`) and `start` (`node scripts/start.js`) scripts, a Node engines requirement and no dependencies.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-05T23:26:50.626Z",
+      "updated_at": "2026-12-05T23:26:50.626Z"
     }
   ]
 }
