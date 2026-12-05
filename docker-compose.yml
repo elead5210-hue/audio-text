@@ -1,4 +1,3 @@
-// FILE: docker-compose.yml
 services:
   audio-text:
     build:

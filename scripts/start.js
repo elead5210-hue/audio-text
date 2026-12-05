@@ -1,4 +1,3 @@
-// FILE: scripts/start.js
 'use strict';
 
 const { spawn } = require('child_process');
