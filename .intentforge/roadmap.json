@@ -54,13 +54,13 @@
       "feature_id": null,
       "title": "Add server start script",
       "summary": "Create a Node script that loads `.env` if present, since the Python app only reads environment variables, with variables already set in the shell taking precedence. It runs uvicorn `app.main:app` from the `.venv` interpreter using `LISTEN_HOST` and `LISTEN_PORT` (defaults 0.0.0.0 and 8000), forwards output, stop signals and the exit code, and tells the user to run setup if `.venv` is missing.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T22:40:10.853Z",
-      "updated_at": "2026-12-05T22:40:10.853Z"
+      "updated_at": "2026-12-05T23:15:18.081Z"
     },
     {
       "roadmap_node_id": "rmn_6ede1a00740c7bc5d56cdc29",
@@ -109,7 +109,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "scripts/setup.js",
@@ -120,7 +120,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-05T23:13:18.242Z",
-      "updated_at": "2026-12-05T23:13:18.242Z"
+      "updated_at": "2026-12-05T23:13:43.898Z"
+    },
+    {
+      "roadmap_node_id": "rmn_8926d728cbe39c041b734577",
+      "project_id": "c6ab7c70-cc75-4f43-87df-d08a0dae3e92",
+      "parent_roadmap_node_id": "rmn_02aad7c9366dab81d2a122b6",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "scripts/start.js",
+      "summary": "Create a CommonJS Node script using only built-in modules that loads `.env` without overriding shell variables, runs `python -m uvicorn app.main:app` from `.venv` with `LISTEN_HOST`/`LISTEN_PORT` (defaults 0.0.0.0/8000), forwards output, stop signals and exit code, and says to run setup if `.venv` is missing.",
+      "detail": "{\"action\":\"create\",\"description\":\"Create a CommonJS Node script using only built-in modules that loads `.env` without overriding shell variables, runs `python -m uvicorn app.main:app` from `.venv` with `LISTEN_HOST`/`LISTEN_PORT` (defaults 0.0.0.0/8000), forwards output, stop signals and exit code, and says to run setup if `.venv` is missing.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-05T23:15:18.068Z",
+      "updated_at": "2026-12-05T23:15:18.068Z"
     }
   ]
 }
