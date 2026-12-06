@@ -38,7 +38,7 @@ def _get_set(name: str, default: FrozenSet[str]) -> FrozenSet[str]:
     return items if items else default
 
 
-DEFAULT_ALLOWED_EXTENSIONS: FrozenSet[str] = frozenset({".ogg"})
+DEFAULT_ALLOWED_EXTENSIONS: FrozenSet[str] = frozenset({".ogg", ".m4a"})
 DEFAULT_ALLOWED_CONTENT_TYPES: FrozenSet[str] = frozenset(
     {
         "audio/ogg",
@@ -46,6 +46,11 @@ DEFAULT_ALLOWED_CONTENT_TYPES: FrozenSet[str] = frozenset(
         "audio/x-ogg",
         "audio/opus",
         "video/ogg",
+        "audio/mp4",
+        "audio/x-m4a",
+        "audio/m4a",
+        "audio/aac",
+        "video/mp4",
     }
 )
 

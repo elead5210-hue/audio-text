@@ -1,3 +1,4 @@
+// FILE: .dockerignore
 # Local environment and secrets
 .env
 .env.*

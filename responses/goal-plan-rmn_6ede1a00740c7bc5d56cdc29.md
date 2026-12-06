@@ -1,0 +1,1 @@
+{"tasks":[{"path":"package.json","action":"create","description":"Create a private root package.json with `setup` (`node scripts/setup.js`) and `start` (`node scripts/start.js`) scripts, a Node engines requirement and no dependencies.","needsFileContent":true,"needsMetadata":false,"confident":true}]}
