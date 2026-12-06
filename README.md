@@ -1,4 +1,3 @@
-// FILE: audio-to-text/README.md
 # audio-to-text
 
 A small Python application that transcribes audio files to text.
