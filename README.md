@@ -115,6 +115,11 @@ root; running `uvicorn` directly does not load `.env`. The file
 `npm run setup`) and adjust the values for your environment (for example,
 model options).
 
+By default, uploads with the `.ogg` and `.m4a` extensions are accepted. Change
+the accepted formats with `ALLOWED_EXTENSIONS` and `ALLOWED_CONTENT_TYPES`
+(comma-separated lists). The m4a defaults for content types are `audio/mp4`,
+`audio/x-m4a`, `audio/m4a`, `audio/aac` and `video/mp4`.
+
 Do not commit your real `.env` file to version control.
 
 ## Usage
@@ -131,13 +136,19 @@ The service exposes:
 
 - `GET /health` returns `{"status": "ok", "model_loaded": true|false}`.
 - `POST /transcribe` accepts a multipart upload in the `file` field (an
-  `.ogg` file by default) and returns JSON with `text`, `language` and
-  `duration`.
+  `.ogg` or `.m4a` file by default) and returns JSON with `text`, `language`
+  and `duration`.
 
 Example:
 
 ```bash
 curl -F "file=@sample.ogg;type=audio/ogg" http://localhost:8000/transcribe
+```
+
+To transcribe an m4a file:
+
+```bash
+curl -F "file=@sample.m4a;type=audio/mp4" http://localhost:8000/transcribe
 ```
 
 The Whisper model is loaded at startup and downloaded on first run, so the
