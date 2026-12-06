@@ -54,13 +54,13 @@
       "feature_id": null,
       "title": "Verify transcription pipeline handles m4a",
       "summary": "Confirm that the temp-file handling in app/main.py and the faster-whisper/PyAV decoding in app/transcriber.py work for m4a (AAC in an MP4 container), making any small code adjustments needed, such as correct suffix handling and a clearer error message for undecodable files.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-06T08:06:39.334Z",
-      "updated_at": "2026-12-06T08:06:39.334Z"
+      "updated_at": "2026-12-06T08:07:54.544Z"
     },
     {
       "roadmap_node_id": "rmn_0d00220f9fbf8ce32184af7f",
@@ -89,7 +89,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "app/config.py",
@@ -100,7 +100,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-06T08:07:17.647Z",
-      "updated_at": "2026-12-06T08:07:17.647Z"
+      "updated_at": "2026-12-06T08:07:35.468Z"
+    },
+    {
+      "roadmap_node_id": "rmn_46ded3eb05b9875106175d27",
+      "project_id": "c6ab7c70-cc75-4f43-87df-d08a0dae3e92",
+      "parent_roadmap_node_id": "rmn_41f869308a30ccaace4fcbf0",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "app/main.py",
+      "summary": "Improve the transcription failure message to mention supported formats (ogg, m4a) and an undecodable or corrupt file",
+      "detail": "{\"action\":\"modify\",\"description\":\"Improve the transcription failure message to mention supported formats (ogg, m4a) and an undecodable or corrupt file\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-06T08:07:54.532Z",
+      "updated_at": "2026-12-06T08:07:54.532Z"
     }
   ]
 }

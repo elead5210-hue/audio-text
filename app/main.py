@@ -102,7 +102,7 @@ async def transcribe(file: UploadFile = File(...)) -> JSONResponse:
             logger.exception("Transcription failed for %r", filename)
             raise HTTPException(
                 status_code=422,
-                detail="Could not transcribe the uploaded audio. The file may be corrupt or not valid audio.",
+                detail="Could not transcribe the uploaded audio. The file may be corrupt, or its audio could not be decoded. Supported formats: .ogg and .m4a (AAC).",
             )
 
         elapsed = time.monotonic() - started
